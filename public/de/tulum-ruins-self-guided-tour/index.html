@@ -276,8 +276,36 @@ img.tb-shot{width:210px;height:auto;border:1px solid var(--line);border-radius:1
 figure.wide{margin:1.5em 0}figure.wide img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .note-banner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#5d8a4e,#33502c);color:#fff;border-radius:12px;padding:18px 20px;margin:1.6em 0}
 .note-banner p{margin:0!important;font-weight:600;font-size:17px;max-width:46ch}
+.note-banner.info p{max-width:none}
+.note-banner.big p{font-size:22px;text-align:center;width:100%}
 .note-banner .btn{background:#fff;color:var(--brand-d);margin:0}
-@media(max-width:640px){.gallery{grid-template-columns:1fr}}
+.tb-banner.two{flex-direction:column;align-items:stretch}
+.tb-half{display:flex;gap:16px;align-items:center}
+.tb-half+.tb-half{border-top:1px solid #cde6f3;padding-top:14px}
+.partner-card{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft);margin:1.2em 0 1.6em}
+.partner-card img{width:140px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.partner-card .btn{margin:6px 0 0}.partner-card .btn-cap{text-align:left}
+.plabel{font-size:12px;color:var(--muted);margin:0!important;font-weight:600}
+.ptitle{font-weight:700;margin:2px 0 4px!important}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4em 0}
+.pair figure{margin:0}.pair img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.pair figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.timeline{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:1.5em 0;background:var(--soft)}
+.tl-title{font-weight:700;margin:0 0 12px!important}
+.timeline ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.timeline ol:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:4px;border-radius:2px;background:linear-gradient(90deg,#5d8a4e,#e2b04a 40%,#d9772e 75%,#8b8b8b)}
+.timeline li{position:relative;padding-top:26px;padding-right:8px;font-size:14px;line-height:1.35;margin:0}
+.timeline li:before{content:"";position:absolute;top:2px;left:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #5d8a4e}
+.timeline li.warm:before{border-color:#e2b04a}.timeline li.warn:before{border-color:#d9772e}.timeline li.end:before{border-color:#8b8b8b}
+.timeline b{display:block;font-size:18px;white-space:nowrap}
+.mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0}
+.mini-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.07);background:#fff}
+.mini-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0!important}
+.mc-body{padding:14px 18px 18px}.mc-body h3{margin:0!important;font-size:18px!important}
+.mc-meta{font-size:14px;color:var(--muted);margin:.3em 0!important}
+.mc-body .btn{margin:0;width:100%;text-align:center}
+.prose .cmp{min-width:560px}.prose .cmp tbody td:first-child{white-space:normal;min-width:9em}
+@media(max-width:640px){.gallery,.mini-cards,.pair{grid-template-columns:1fr}.tb-half,.partner-card{align-items:flex-start}.tb-half .tb-banner-img,.partner-card img{width:96px;height:72px}.timeline ol{grid-template-columns:1fr 1fr;row-gap:14px}.timeline ol:before{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://chichenitzawalk.com/de/tulum-ruins-self-guided-tour/#article","headline":"Die Ruinen von Tulum auf eigene Faust: Was Sie sehen sollten und wie Sie Ihren Besuch planen","description":"So besuchen Sie die Ruinen von Tulum auf eigene Faust: Anreise, Tickets und Öffnungszeiten, die wichtigsten Bauwerke, das Rätsel des herabstürzenden Gottes und was Sie danach unternehmen können.","inLanguage":"de","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":{"@id":"https://chichenitzawalk.com/de/tulum-ruins-self-guided-tour/"},"image":"https://chichenitzawalk.com/img/tulum-castillo.webp","author":{"@type":"Person","@id":"https://chichenitzawalk.com/#author","name":"Eugene"},"publisher":{"@type":"Organization","@id":"https://chichenitzawalk.com/#org","name":"TouringBee","url":"https://touringbee.com/"},"about":{"@type":"TouristAttraction","name":"Tulum"}},{"@type":"FAQPage","@id":"https://chichenitzawalk.com/de/tulum-ruins-self-guided-tour/#faq","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Kann man an den Ruinen baden?","acceptedAnswer":{"@type":"Answer","text":"Unterhalb von El Castillo liegt eine kleine Bucht, doch der Zugang kann eingeschränkt sein. Wenn der Abstieg gesperrt ist, können Sie an den offenen Stränden des Parks schwimmen."}},{"@type":"Question","name":"Darf man eine Drohne über den Ruinen fliegen lassen?","acceptedAnswer":{"@type":"Answer","text":"Nein, die Regeln des Nationalparks erlauben Besuchern keine Drohnenflüge. Fotos mit dem Handy oder einer Kamera sind in Ordnung, für professionelle Aufnahmen kann jedoch eine zusätzliche Gebühr anfallen."}},{"@type":"Question","name":"Darf man auf die Bauwerke steigen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Alle Bauwerke lassen sich von den Wegen aus betrachten, hinaufsteigen oder hineingehen ist jedoch nicht erlaubt."}},{"@type":"Question","name":"Wie viel Zeit sollte man einplanen?","acceptedAnswer":{"@type":"Answer","text":"Für die Ruinen selbst reichen etwa zwei Stunden. Mit der Anfahrt aus dem Zentrum von Tulum und dem Weg durch den Park ist es etwa ein halber Tag."}}]},{"@type":"BreadcrumbList","@id":"https://chichenitzawalk.com/de/tulum-ruins-self-guided-tour/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://chichenitzawalk.com/de/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://chichenitzawalk.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Tulum auf eigene Faust"}]}]}

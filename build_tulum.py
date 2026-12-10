@@ -25,17 +25,65 @@ TULUM_ID, CHICHEN_ID = '993079', '790505'
 
 # Tulum articles that are live (add a slug here when it is published)
 PUBLISHED = ['tulum-ruins-self-guided-tour']
+# Tulum articles whose in-text links to other Tulum articles (and "Read next") are switched on.
+# Until a slug is here, links to sister Tulum articles stay plain text even if those are live.
+LINKED = []
+# publication date of each article (byline and schema)
+PUB_DATE = {'tulum-ruins-self-guided-tour': '2026-12-10', 'tulum-ruins-tickets': '2026-12-11',
+            'how-to-get-to-tulum-ruins': '2026-12-12', 'tulum-ruins-best-time-to-visit': '2026-12-13',
+            'chichen-itza-and-tulum-in-one-day': '2026-12-14'}
 ALL_TULUM = ['tulum-ruins-self-guided-tour', 'tulum-ruins-tickets', 'how-to-get-to-tulum-ruins',
              'tulum-ruins-best-time-to-visit', 'chichen-itza-and-tulum-in-one-day']
-DATE = {'en': '10 December 2026', 'de': '10. Dezember 2026', 'es': '10 de diciembre de 2026',
-        'fr': '10 décembre 2026', 'it': '10 dicembre 2026', 'pt': '10 de dezembro de 2026',
-        'pl': '10 grudnia 2026', 'ru': '10 декабря 2026'}
-ISO_DATE = '2026-12-10'
+DATE_FMT = {'en': '{d} December 2026', 'de': '{d}. Dezember 2026', 'es': '{d} de diciembre de 2026',
+            'fr': '{d} décembre 2026', 'it': '{d} dicembre 2026', 'pt': '{d} de dezembro de 2026',
+            'pl': '{d} grudnia 2026', 'ru': '{d} декабря 2026'}
+
+
+def date_str(slug, lang):
+    return DATE_FMT[lang].format(d=int(PUB_DATE[slug][-2:]))
+
+
+TIMELINE = {
+    'en': ('A day at the Tulum ruins', ['8:00 am', '~10:00 am', '3:30 pm', '5:00 pm'],
+           ['Opening and cool air', 'More people and heat', 'Last entry', 'Closing']),
+    'de': ('Ein Tag an den Ruinen von Tulum', ['8:00', '~10:00', '15:30', '17:00'],
+           ['Öffnung und kühle Luft', 'Mehr Besucher und Hitze', 'Letzter Einlass', 'Schließung']),
+    'es': ('Un día en las ruinas de Tulum', ['8:00', '~10:00', '15:30', '17:00'],
+           ['Apertura y fresco', 'Más gente y calor', 'Última entrada', 'Cierre']),
+    'fr': ('Une journée aux ruines de Tulum', ['8 h', '~10 h', '15 h 30', '17 h'],
+           ['Ouverture et fraîcheur', 'Plus de monde et de chaleur', 'Dernière entrée', 'Fermeture']),
+    'it': ('Una giornata alle rovine di Tulum', ['8:00', '~10:00', '15:30', '17:00'],
+           ['Apertura e fresco', 'Più gente e caldo', 'Ultimo ingresso', 'Chiusura']),
+    'pt': ('Um dia nas ruínas de Tulum', ['8h', '~10h', '15h30', '17h'],
+           ['Abertura e frescor', 'Mais gente e calor', 'Última entrada', 'Fechamento']),
+    'pl': ('Dzień w ruinach Tulum', ['8:00', '~10:00', '15:30', '17:00'],
+           ['Otwarcie i chłód', 'Więcej ludzi i upał', 'Ostatnie wejście', 'Zamknięcie']),
+    'ru': ('День у руин Тулума', ['8:00', '~10:00', '15:30', '17:00'],
+           ['Открытие и прохлада', 'Больше людей и жары', 'Последний вход', 'Закрытие'])}
+PARTNER_LABEL = {'en': 'Partner', 'de': 'Partner', 'es': 'Socio', 'fr': 'Partenaire', 'it': 'Partner',
+                 'pt': 'Parceiro', 'pl': 'Partner', 'ru': 'Партнёр'}
 # short label: dropdown entry and last breadcrumb
 SHORT = {'tulum-ruins-self-guided-tour': {
     'en': 'Tulum Ruins on Your Own', 'de': 'Tulum auf eigene Faust', 'es': 'Tulum por tu cuenta',
     'fr': 'Tulum en autonomie', 'it': 'Tulum in autonomia', 'pt': 'Tulum por conta própria',
-    'pl': 'Tulum na własną rękę', 'ru': 'Руины Тулума самостоятельно'}}
+    'pl': 'Tulum na własną rękę', 'ru': 'Руины Тулума самостоятельно'},
+    'tulum-ruins-tickets': {
+    'en': 'Tulum Ruins Tickets', 'de': 'Tickets für Tulum', 'es': 'Entradas a Tulum',
+    'fr': 'Billets pour Tulum', 'it': 'Biglietti per Tulum', 'pt': 'Ingressos para Tulum',
+    'pl': 'Bilety do Tulum', 'ru': 'Билеты в Тулум'},
+    'how-to-get-to-tulum-ruins': {
+    'en': 'Getting to the Tulum Ruins', 'de': 'Anreise nach Tulum', 'es': 'Cómo llegar a Tulum',
+    'fr': 'Aller à Tulum', 'it': 'Come arrivare a Tulum', 'pt': 'Como chegar a Tulum',
+    'pl': 'Dojazd do Tulum', 'ru': 'Как добраться до Тулума'},
+    'tulum-ruins-best-time-to-visit': {
+    'en': 'Best Time for Tulum', 'de': 'Beste Zeit für Tulum', 'es': 'Mejor época para Tulum',
+    'fr': 'Quand visiter Tulum', 'it': 'Quando visitare Tulum', 'pt': 'Melhor época para Tulum',
+    'pl': 'Kiedy jechać do Tulum', 'ru': 'Когда ехать в Тулум'},
+    'chichen-itza-and-tulum-in-one-day': {
+    'en': 'Chichén Itzá and Tulum in One Day', 'de': 'Chichén Itzá und Tulum an einem Tag',
+    'es': 'Chichén Itzá y Tulum en un día', 'fr': 'Chichén Itzá et Tulum en un jour',
+    'it': 'Chichén Itzá e Tulum in un giorno', 'pt': 'Chichén Itzá e Tulum em um dia',
+    'pl': 'Chichén Itzá i Tulum w jeden dzień', 'ru': 'Чичен-Ица и Тулум за один день'}}
 TULUM_NAME = {'en': 'Tulum', 'de': 'Tulum', 'es': 'Tulum', 'fr': 'Tulum', 'it': 'Tulum',
               'pt': 'Tulum', 'pl': 'Tulum', 'ru': 'Тулум'}
 GALLERY_IMG = ['tulum-wall', 'tulum-castillo-2', 'tulum-wind', 'tulum-frescos']
@@ -58,7 +106,33 @@ figure.wide{margin:1.5em 0}figure.wide img{width:100%;aspect-ratio:3/2;object-fi
 .note-banner.info p{max-width:none}
 .note-banner.big p{font-size:22px;text-align:center;width:100%}
 .note-banner .btn{background:#fff;color:var(--brand-d);margin:0}
-@media(max-width:640px){.gallery{grid-template-columns:1fr}}
+.tb-banner.two{flex-direction:column;align-items:stretch}
+.tb-half{display:flex;gap:16px;align-items:center}
+.tb-half+.tb-half{border-top:1px solid #cde6f3;padding-top:14px}
+.partner-card{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft);margin:1.2em 0 1.6em}
+.partner-card img{width:140px;height:100px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.partner-card .btn{margin:6px 0 0}.partner-card .btn-cap{text-align:left}
+.plabel{font-size:12px;color:var(--muted);margin:0!important;font-weight:600}
+.ptitle{font-weight:700;margin:2px 0 4px!important}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4em 0}
+.pair figure{margin:0}.pair img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.pair figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.timeline{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:1.5em 0;background:var(--soft)}
+.tl-title{font-weight:700;margin:0 0 12px!important}
+.timeline ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.timeline ol:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:4px;border-radius:2px;background:linear-gradient(90deg,#5d8a4e,#e2b04a 40%,#d9772e 75%,#8b8b8b)}
+.timeline li{position:relative;padding-top:26px;padding-right:8px;font-size:14px;line-height:1.35;margin:0}
+.timeline li:before{content:"";position:absolute;top:2px;left:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #5d8a4e}
+.timeline li.warm:before{border-color:#e2b04a}.timeline li.warn:before{border-color:#d9772e}.timeline li.end:before{border-color:#8b8b8b}
+.timeline b{display:block;font-size:18px;white-space:nowrap}
+.mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0}
+.mini-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.07);background:#fff}
+.mini-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0!important}
+.mc-body{padding:14px 18px 18px}.mc-body h3{margin:0!important;font-size:18px!important}
+.mc-meta{font-size:14px;color:var(--muted);margin:.3em 0!important}
+.mc-body .btn{margin:0;width:100%;text-align:center}
+.prose .cmp{min-width:560px}.prose .cmp tbody td:first-child{white-space:normal;min-width:9em}
+@media(max-width:640px){.gallery,.mini-cards,.pair{grid-template-columns:1fr}.tb-half,.partner-card{align-items:flex-start}.tb-half .tb-banner-img,.partner-card img{width:96px;height:72px}.timeline ol{grid-template-columns:1fr 1fr;row-gap:14px}.timeline ol:before{display:none}}
 """
 
 
@@ -111,8 +185,8 @@ class Page:
     # ---------------------------------------------------------------- inline
     def link(self, text, url):
         m = re.match(r'^/(?:([a-z]{2})/)?([a-z0-9-]+)/$', url)
-        if m and m.group(2) in ALL_TULUM and m.group(2) not in PUBLISHED:
-            return text  # not live yet: keep the words, drop the link
+        if m and m.group(2) in ALL_TULUM and (m.group(2) not in PUBLISHED or self.slug not in LINKED):
+            return text  # not live yet (or cross-links not switched on): keep the words, drop the link
         if url.startswith('/'):
             return f'<a href="{html.escape(url)}">{text}</a>'
         if 'bokun.io' in url:
@@ -157,7 +231,9 @@ class Page:
 
     # ------------------------------------------------------------- blocks
     def banner_text(self):
-        t = next(x for x in self.b if x.startswith('> **['))
+        t = next((x for x, r in zip(self.b, self.rb) if '[Баннер аудиогида]' in r), None)
+        if t is None:  # article with the two-guide banner only
+            return 'Chichén Itzá · Tulum', []
         segs = [p.strip() for p in t.split(']**', 1)[1].split('·')]
         segs = [p for p in segs if 'bokunButton' not in p and 'Bókun' not in p]
         return segs[0], segs[1:]
@@ -170,6 +246,30 @@ class Page:
                     f'decoding="async" src="/img/tulum-castillo.webp" alt="{html.escape(head)}">\n'
                     f'<div class="tb-banner-body">\n<p class="tb-banner-head">{self.inline(head)}</p>\n<p>{rest}</p>\n'
                     f'{bbtn(TULUM_ID, self.lang, "banner", S["open"])}\n</div>\n</div>')
+        if '[Баннер с двумя аудиогидами]' in rt:
+            halves = []
+            parts = [p.strip() for p in t.split(']**', 1)[1].split('|')]
+            tail = [x.strip() for x in parts[1].split('·')]
+            common = [x for x in tail[3:] if 'bokunButton' not in x and 'Bókun' not in x]
+            for seg, pid, img in ((parts[0].split('·'), CHICHEN_ID, 'castillo-800'), (tail[:3], TULUM_ID, 'tulum-castillo')):
+                seg = [x.strip() for x in seg if x.strip()]
+                meta = ' &middot; '.join(self.inline(x) for x in seg[1:] + common)
+                halves.append(f'<div class="tb-half"><img class="tb-banner-img" width="132" height="96" loading="lazy" '
+                              f'decoding="async" src="/img/{img}.webp" alt="{html.escape(seg[0])}">\n'
+                              f'<div class="tb-banner-body"><p class="tb-banner-head">{self.inline(seg[0])}</p><p>{meta}</p>\n'
+                              f'{bbtn(pid, self.lang, "banner", S["open"])}</div></div>')
+            return '<div class="tb-banner two">\n' + '\n'.join(halves) + '\n</div>'
+        if '[Карточка партнёра' in rt:
+            rest = t.split(']**', 1)[1]
+            m = re.search(r'\[\*{0,2}(.+?)\*{0,2}\]\((https?://[^)]+)\)', rest)
+            title = rest.split('[')[0].strip(' ·')
+            cap = re.search(r'·[^«„“"]*[«„“"](.+?)[»“”"]\s*$', rest[m.end():])
+            capt = f'<span class="btn-cap">{self.inline(cap.group(1))}</span>' if cap else ''
+            label = html.escape(m.group(1).replace('↗', '').strip())
+            return (f'<div class="partner-card"><img src="/img/partner-tiqets-800.webp" width="140" height="100" loading="lazy" '
+                    f'decoding="async" alt="Tiqets">\n<div><p class="plabel">{PARTNER_LABEL[self.lang]} &middot; Tiqets</p>'
+                    f'<p class="ptitle">{self.inline(title)}</p><a class="btn outline" href="{html.escape(m.group(2))}" '
+                    f'target="_blank" rel="noopener sponsored">{label} &#8599;</a>{capt}</div></div>')
         if '[Баннер-заметка]' in rt:
             txt = re.sub(r'\s*·[^·]*bokunButton.*$', '', t.split(']**', 1)[1]).strip()
             if 'bokunButton' in t:
@@ -210,11 +310,45 @@ class Page:
 
 <section><div class="wrap prose">'''
 
+    def two_cards(self, S):
+        t = next(x for x, r in zip(self.b, self.rb) if '[Баннер с двумя аудиогидами]' in r)
+        parts = [p.strip() for p in t.split(']**', 1)[1].split('|')]
+        tail = [x.strip() for x in parts[1].split('·')]
+        common = [x for x in tail[3:] if 'bokunButton' not in x and 'Bókun' not in x]
+        cards = []
+        for seg, pid, img in ((parts[0].split('·'), CHICHEN_ID, 'castillo-800'), (tail[:3], TULUM_ID, 'tulum-castillo')):
+            seg = [x.strip() for x in seg if x.strip()]
+            meta = ' &middot; '.join(self.inline(x) for x in seg[1:] + common)
+            cards.append(f'<div class="mini-card"><img src="/img/{img}.webp" width="800" height="450" loading="lazy" decoding="async" '
+                         f'alt="{html.escape(seg[0])}">\n<div class="mc-body"><h3>{self.inline(seg[0])}<span class="badge">{S["badge"]}</span></h3>\n'
+                         f'<p class="mc-meta">{meta}</p>\n<div class="pc-price">{S["pc_price"]}</div>\n'
+                         f'{bbtn(pid, self.lang, "card", S["buy"], "btn bokunButton block")}</div></div>')
+        return f'''</div></section>
+
+<section id="product"><div class="wrap">
+<div class="mini-cards">
+{chr(10).join(cards)}
+</div>
+</div></section>
+
+<section><div class="wrap prose">'''
+
     def render_placeholder(self, t, rt, i):
         if rt.startswith('*[Одна горизонтальная') or rt.startswith('*[Горизонтальная'):
             return '<figure class="wide"><img src="/img/tulum-beach.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Tulum"></figure>'
         if rt.startswith('*[Компактная карточка продукта'):
             return self.product_card(self.S)
+        if rt.startswith('*[Схема-таймлайн'):
+            title, times, labels = TIMELINE[self.lang]
+            items = ''.join(f'<li class="{c}"><b>{a}</b><span>{html.escape(b)}</span></li>'
+                            for a, b, c in zip(times, labels, ['good', 'warm', 'warn', 'end']))
+            return f'<div class="timeline"><p class="tl-title">{html.escape(title)}</p><ol>{items}</ol></div>'
+        if rt.startswith('*[Две фотографии'):
+            return ('<div class="pair"><figure><img src="/img/castillo-800.webp" width="800" height="600" loading="lazy" decoding="async" '
+                    'alt="Chichén Itzá"><figcaption>Chichén Itzá</figcaption></figure>\n<figure><img src="/img/tulum-castillo.webp" '
+                    f'width="800" height="600" loading="lazy" decoding="async" alt="Tulum"><figcaption>{TULUM_NAME[self.lang]}</figcaption></figure></div>')
+        if rt.startswith('*[Блок #product'):
+            return self.two_cards(self.S)
         raise ValueError('unhandled placeholder: ' + rt[:70])
 
     def body(self):
@@ -225,11 +359,11 @@ class Page:
         final_idx = max(k for k, x in enumerate(self.rb) if x.startswith('**Финальный CTA'))
         related_idx = next(k for k, x in enumerate(self.rb) if x.strip() == '## Читайте также')
         faq_idx = next(k for k, x in enumerate(self.rb) if x.strip() == '## Частые вопросы')
-        related_live = any(re.search(rf'/{s}/\)', self.b[related_idx + 1]) for s in PUBLISHED if s != self.slug)
+        related_live = self.slug in LINKED and any(re.search(rf'/{s}/\)', self.b[related_idx + 1]) for s in PUBLISHED if s != self.slug)
         i = 1
         while i < n:
             t, rt = self.b[i], self.rb[i]
-            if i == final_idx:
+            if i == final_idx or 'LINK PENDING' in t:
                 i += 1
                 continue
             if i in (related_idx, related_idx + 1) and not related_live:
@@ -250,7 +384,10 @@ class Page:
                 q = q.strip().strip('*')
                 out.append(f'<details><summary>{self.inline(q)}</summary><p>{self.inline(" ".join(a.split()))}</p></details>')
             elif rt.startswith('|'):
-                raise ValueError('tables not needed for this article')
+                rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in t.split('\n') if l.strip()]
+                th = ''.join(f'<th>{self.inline(c)}</th>' for c in rows[0])
+                tb = ''.join('<tr>' + ''.join(f'<td>{self.inline(c)}</td>' for c in r) + '</tr>\n' for r in rows[2:])
+                out.append(f'<div class="tablewrap"><table class="cmp"><thead><tr>{th}</tr></thead><tbody>\n{tb}</tbody></table></div>')
             elif rt.startswith('- '):
                 cls = ' class="related"' if mode == 'related' else ''
                 items = [x[2:].strip() for x in t.split('\n') if x.startswith('- ')]
@@ -294,7 +431,7 @@ class Page:
 
         crumbs = re.sub(r'&rsaquo;\s*[^<&]+$', '&rsaquo; ' + html.escape(SHORT[self.slug][self.lang]), S['crumbs'].strip())
         mins = max(1, round(words / 200))
-        byline = re.sub(r'(&middot;[^&]*?)\b\d{1,2}\.? [^&]*?2026', lambda m: m.group(1) + DATE[self.lang], S['byline'], count=1)
+        byline = re.sub(r'(&middot;[^&]*?)\b\d{1,2}\.? [^&]*?2026', lambda m: m.group(1) + date_str(self.slug, self.lang), S['byline'], count=1)
         byline = byline.replace('src="/img/author-eugene.webp"', 'src="/img/author-eugene.webp"')
         byline = re.sub(r'(&middot; )\d+( [^<]*</span>)', lambda m: m.group(1) + str(mins) + m.group(2), byline)
         hb = bbtn(TULUM_ID, self.lang, 'hero', S['buy'])
@@ -325,7 +462,7 @@ class Page:
             faq.append((html.unescape(re.sub(r'<[^>]+>', '', m.group(1))), html.unescape(re.sub(r'<[^>]+>', '', m.group(2)))))
         cr = re.findall(r'<a href="[^"]*">([^<]*)</a>', self.S['crumbs'])
         g = [{"@type": "Article", "@id": url + "#article", "headline": h1, "description": desc,
-              "inLanguage": self.lang, "datePublished": ISO_DATE, "dateModified": ISO_DATE,
+              "inLanguage": self.lang, "datePublished": PUB_DATE[self.slug], "dateModified": PUB_DATE[self.slug],
               "mainEntityOfPage": {"@id": url}, "image": BASE + "/img/tulum-castillo.webp",
               "author": {"@type": "Person", "@id": BASE + "/#author", "name": "Eugene"},
               "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": "TouringBee", "url": "https://touringbee.com/"},
