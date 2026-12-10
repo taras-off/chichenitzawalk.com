@@ -56,6 +56,7 @@ figure.wide{margin:1.5em 0}figure.wide img{width:100%;aspect-ratio:3/2;object-fi
 .note-banner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#5d8a4e,#33502c);color:#fff;border-radius:12px;padding:18px 20px;margin:1.6em 0}
 .note-banner p{margin:0!important;font-weight:600;font-size:17px;max-width:46ch}
 .note-banner.info p{max-width:none}
+.note-banner.big p{font-size:22px;text-align:center;width:100%}
 .note-banner .btn{background:#fff;color:var(--brand-d);margin:0}
 @media(max-width:640px){.gallery{grid-template-columns:1fr}}
 """
@@ -173,7 +174,8 @@ class Page:
             txt = re.sub(r'\s*·[^·]*bokunButton.*$', '', t.split(']**', 1)[1]).strip()
             if 'bokunButton' in t:
                 return f'<div class="note-banner"><p>{self.inline(txt)}</p>{bbtn(TULUM_ID, self.lang, "note", S["buy"])}</div>'
-            return f'<div class="note-banner info"><p>{self.inline(txt)}</p></div>'
+            big = ' big' if len(txt) < 90 else ''
+            return f'<div class="note-banner info{big}"><p>{self.inline(txt)}</p></div>'
         if '[Второстепенная кнопка]' in rt:
             rest = t.split(']**', 1)[1]
             m = re.search(r'\[\*{0,2}(.+?)\*{0,2}\]\((https?://[^)]+)\)', rest)
