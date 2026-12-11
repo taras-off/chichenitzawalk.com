@@ -86,6 +86,10 @@ SHORT = {'tulum-ruins-self-guided-tour': {
     'pl': 'Chichén Itzá i Tulum w jeden dzień', 'ru': 'Чичен-Ица и Тулум за один день'}}
 TULUM_NAME = {'en': 'Tulum', 'de': 'Tulum', 'es': 'Tulum', 'fr': 'Tulum', 'it': 'Tulum',
               'pt': 'Tulum', 'pl': 'Tulum', 'ru': 'Тулум'}
+# social preview (og:image) of each article, all different
+OG_IMG = {'tulum-ruins-self-guided-tour': 'tulum-castillo', 'tulum-ruins-tickets': 'og-tulum-tickets',
+          'how-to-get-to-tulum-ruins': 'og-how-to-get-tulum', 'tulum-ruins-best-time-to-visit': 'og-tulum-best-time',
+          'chichen-itza-and-tulum-in-one-day': 'og-chichen-tulum-one-day'}
 GALLERY_IMG = ['tulum-wall', 'tulum-castillo-2', 'tulum-wind', 'tulum-frescos']
 PARTNER = ('getyourguide', 'tiqets', 'booking.com')
 
@@ -463,7 +467,7 @@ class Page:
         cr = re.findall(r'<a href="[^"]*">([^<]*)</a>', self.S['crumbs'])
         g = [{"@type": "Article", "@id": url + "#article", "headline": h1, "description": desc,
               "inLanguage": self.lang, "datePublished": PUB_DATE[self.slug], "dateModified": PUB_DATE[self.slug],
-              "mainEntityOfPage": {"@id": url}, "image": BASE + "/img/tulum-castillo.webp",
+              "mainEntityOfPage": {"@id": url}, "image": BASE + f"/img/{OG_IMG[self.slug]}.webp",
               "author": {"@type": "Person", "@id": BASE + "/#author", "name": "Eugene"},
               "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": "TouringBee", "url": "https://touringbee.com/"},
               "about": {"@type": "TouristAttraction", "name": TULUM_NAME[self.lang]}},
@@ -488,7 +492,7 @@ class Page:
                           ('property="og:description"', desc), ('name="twitter:title"', og_title),
                           ('name="twitter:description"', desc)]:
             head = re.sub(rf'<meta {prop} content="[^"]*">', f'<meta {prop} content="{esc(val)}">', head)
-        head = head.replace('/img/hero-1536.webp', '/img/tulum-castillo.webp')
+        head = head.replace('/img/hero-1536.webp', f'/img/{OG_IMG[slug]}.webp')
         head = head.replace('chichen-itza-tickets/', slug + '/')
         css = re.search(r'<style>(.*?)</style>', tpl, re.S).group(1) + EXTRA_CSS
         ld = self.jsonld(h1, desc, body)
