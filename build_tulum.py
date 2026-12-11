@@ -24,10 +24,10 @@ CH = '028dc54f-646b-4b9d-a0f0-e1c5746da99a'
 TULUM_ID, CHICHEN_ID = '993079', '790505'
 
 # Tulum articles that are live (add a slug here when it is published)
-PUBLISHED = ['tulum-ruins-self-guided-tour', 'tulum-ruins-tickets', 'how-to-get-to-tulum-ruins', 'tulum-ruins-best-time-to-visit']
+PUBLISHED = ['tulum-ruins-self-guided-tour', 'tulum-ruins-tickets', 'how-to-get-to-tulum-ruins', 'tulum-ruins-best-time-to-visit', 'chichen-itza-and-tulum-in-one-day']
 # Tulum articles whose in-text links to other Tulum articles (and "Read next") are switched on.
 # Until a slug is here, links to sister Tulum articles stay plain text even if those are live.
-LINKED = []
+LINKED = ['tulum-ruins-self-guided-tour', 'tulum-ruins-tickets', 'how-to-get-to-tulum-ruins', 'tulum-ruins-best-time-to-visit', 'chichen-itza-and-tulum-in-one-day']
 # publication date of each article (byline and schema)
 PUB_DATE = {'tulum-ruins-self-guided-tour': '2026-12-10', 'tulum-ruins-tickets': '2026-12-11',
             'how-to-get-to-tulum-ruins': '2026-12-12', 'tulum-ruins-best-time-to-visit': '2026-12-13',
