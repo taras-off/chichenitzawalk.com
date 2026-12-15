@@ -107,7 +107,7 @@ The scheme that works is **toll road out, free road back**. In the morning you a
 
 Split between three or four people that is comfortably the cheapest fast way to do it, and the only one where the clock is yours.
 
-[Compare car hire in Cancún →](https://www.booking.com/cars/index.html?aid=1437498) — check the quote includes Mexican third-party liability, not just collision.
+[Compare car hire in Cancún →](https://www.booking.com/cars/index.html?aid=1437498&label=chichenitzawalk) — check the quote includes Mexican third-party liability, not just collision.
 
 ### The ADO bus
 

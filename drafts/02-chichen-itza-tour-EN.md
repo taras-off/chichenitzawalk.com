@@ -77,7 +77,7 @@ Start from the fixed number everyone pays. Entry for a foreign adult is **697 MX
 
 **Independent by bus:** ADO from Cancún is 400–500 MXN each way, about 2.5 hours, with a morning departure around 08:30 that puts you at the site near 11:00 — the same arrival time as the coaches, which is the flaw in this route. From Valladolid a colectivo is 100–150 MXN and 45 minutes, and it can have you at the gate at opening.
 
-**Independent by car:** €30–45 a day for an economy car, €15–25 for the insurance you will be required to take, about 300 MXN in tolls each way on the 180D, €15–25 of fuel for the round trip, and 80–100 MXN to park. Split between three or four people it is the cheapest fast way to get there, and the only one that gives you full control of the clock. [Compare car hire →](https://www.booking.com/cars/index.html?aid=1437498)
+**Independent by car:** €30–45 a day for an economy car, €15–25 for the insurance you will be required to take, about 300 MXN in tolls each way on the 180D, €15–25 of fuel for the round trip, and 80–100 MXN to park. Split between three or four people it is the cheapest fast way to get there, and the only one that gives you full control of the clock. [Compare car hire →](https://www.booking.com/cars/index.html?aid=1437498&label=chichenitzawalk)
 
 **Audio guide:** €9.99, once, for everyone travelling with you who wants it on their own phone.
 
